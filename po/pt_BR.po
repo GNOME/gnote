@@ -10,24 +10,24 @@
 # Enrico Nicoletto <hiko@duck.com>, 2013-2014, 2020-2021, 2023.
 # Álvaro Burns <>, 2025.
 # Leônidas Araújo <leorusvellt@hotmail.com>, 2025.
-# Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2013-2026.
 # Vanessa Miranda <mvsmirs@gmail.com>, 2026.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnote\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnote/issues/\n"
-"POT-Creation-Date: 2026-09-08 18:37+0000\n"
-"PO-Revision-Date: 2026-09-11 19:35-0300\n"
-"Last-Translator: Vanessa Miranda <mvsmirs@gmail.com>\n"
+"POT-Creation-Date: 2026-11-07 20:37+0000\n"
+"PO-Revision-Date: 2026-11-30 10:41-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-Project-Style: gnome\n"
 "X-DL-VCS-Web: https://gitlab.gnome.org/GNOME/gnote/\n"
 "X-DL-Lang: pt_BR\n"
@@ -211,8 +211,8 @@ msgid ""
 "is false."
 msgstr ""
 "Quando o texto for realçado, usa esta cor para o fundo. Uma string que o "
-"gdk_rgba_parse() aceita. Tem efeito apenas quando highlight-accent-color-based "
-"for falso."
+"gdk_rgba_parse() aceita. Tem efeito apenas quando highlight-accent-color-"
+"based for falso."
 
 #: data/org.gnome.gnote.gschema.xml:56
 msgid "Color for the highlighted text"
@@ -224,8 +224,8 @@ msgid ""
 "accepts. Only has effect when highlight-accent-color-based is false."
 msgstr ""
 "Quando o texto for realçado, usa esta cor para o texto. Uma string que o "
-"gdk_rgba_parse() aceita. Tem efeito apenas quando highlight-accent-color-based "
-"for falso."
+"gdk_rgba_parse() aceita. Tem efeito apenas quando highlight-accent-color-"
+"based for falso."
 
 #: data/org.gnome.gnote.gschema.xml:61
 msgid "Start Here Note"
@@ -569,12 +569,8 @@ msgid "Accept SSL Certificates"
 msgstr "Aceitar certificados SSL"
 
 #: data/org.gnome.gnote.gschema.xml:226
-msgid ""
-"Use wdfs option \"-ac\" to accept SSL certificates without prompting the "
-"user."
-msgstr ""
-"Usa a opção wdfs “-ac” para aceitar certificados SSL sem perguntar ao "
-"usuário."
+msgid "Obsolete. Has no effect."
+msgstr "Obsoleto. Não possui efeito."
 
 #: data/org.gnome.gnote.gschema.xml:230
 msgid "Share URL"
@@ -617,8 +613,7 @@ msgstr ""
 
 #: data/org.gnome.gnote.gschema.xml:256
 msgid "Clipboard to use"
-msgstr ""
-"Área de transferência a ser usada"
+msgstr "Área de transferência a ser usada"
 
 #: data/org.gnome.gnote.gschema.xml:257
 msgid ""
@@ -812,7 +807,7 @@ msgstr "_Nova nota"
 msgid "New _Window"
 msgstr "Nova _janela"
 
-#: src/actionmanager.cpp:133 src/preferencesdialog.cpp:601
+#: src/actionmanager.cpp:133 src/preferencesdialog.cpp:585
 msgid "_Preferences"
 msgstr "_Preferências"
 
@@ -837,42 +832,42 @@ msgstr "Falha ao carregar informação do plug-in!"
 msgid "Incompatible plug-in %s: expected %s, got %s"
 msgstr "O plug-in %s é incompatível: era esperado %s, obteve-se %s"
 
-#: src/addinmanager.cpp:134
+#: src/addinmanager.cpp:102
 #, c-format
 msgid "Note plugin info %s already present"
 msgstr "Informação de plug-in de nota %s já presente"
 
-#: src/addinmanager.cpp:141
+#: src/addinmanager.cpp:109
 #, c-format
 msgid "%s does not implement %s"
 msgstr "%s não implementa %s"
 
-#: src/addinmanager.cpp:156
+#: src/addinmanager.cpp:124
 #, c-format
 msgid "Note plugin %s already present"
 msgstr "Plug-in de nota %s está presente"
 
-#: src/addinmanager.cpp:175
+#: src/addinmanager.cpp:143
 #, c-format
 msgid "Note plugin info %s is absent"
 msgstr "Informação de plug-in de nota %s está ausente"
 
-#: src/addinmanager.cpp:188
+#: src/addinmanager.cpp:156
 #, c-format
 msgid "Note plugin %s is absent"
 msgstr "Plug-in de nota %s está ausente"
 
-#: src/addinmanager.cpp:220
+#: src/addinmanager.cpp:188
 #, c-format
 msgid "Failed to find module %s for addin %s"
 msgstr "Falha ao localizar módulo %s para o plug-in %s"
 
-#: src/addinmanager.cpp:224
+#: src/addinmanager.cpp:192
 #, c-format
 msgid "Failed to load addin info for %s: %s"
 msgstr "Falha ao carregar a informação de plug-in para %s: %s"
 
-#: src/addinmanager.cpp:351
+#: src/addinmanager.cpp:357
 msgid "Trying to load addins when they are already loaded"
 msgstr "Tentando carregar plug-ins quando eles já foram carregados"
 
@@ -1058,7 +1053,7 @@ msgstr "Incluir todas as notas vinculadas"
 #. TODO: Tabbing should go directly from sync prefs widget to here
 #. TODO: Consider connecting to "Enter" pressed in sync prefs widget
 #: src/plugins/exporttohtml/exporttohtmldialog.cpp:46
-#: src/preferencesdialog.cpp:530
+#: src/preferencesdialog.cpp:515
 msgid "_Save"
 msgstr "_Salvar"
 
@@ -1177,7 +1172,7 @@ msgid "Online Folder"
 msgstr "Pasta online"
 
 #: src/plugins/inserttimestamp/inserttimestamp.desktop.in.in:3
-#: src/plugins/inserttimestamp/inserttimestampnoteaddin.cpp:76
+#: src/plugins/inserttimestamp/inserttimestampnoteaddin.cpp:77
 msgid "Insert Timestamp"
 msgstr "Inserir data e hora"
 
@@ -1186,16 +1181,16 @@ msgid "Inserts current date and time at the cursor position."
 msgstr "Insere data e hora atuais na posição do cursor."
 
 #. Label
-#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:91
+#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:93
 msgid "Choose one of the predefined formats or use your own."
 msgstr "Escolhe um dos formatos predefinidos ou usa o definido por você."
 
 #. Use Selected Format
-#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:97
+#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:99
 msgid "Use _Selected Format"
 msgstr "Usar formato _selecionado"
 
-#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:122
+#: src/plugins/inserttimestamp/inserttimestamppreferences.cpp:124
 msgid "_Use Custom Format"
 msgstr "_Usar formato personalizado"
 
@@ -1785,7 +1780,7 @@ msgstr "Não suporte à definição do conteúdo de texto para notas fechadas"
 
 #. New Note Template
 #. TRANSLATORS: This is 'New Note' Template, not New 'Note Template'
-#: src/notemanagerbase.cpp:112 src/preferencesdialog.cpp:339
+#: src/notemanagerbase.cpp:112 src/preferencesdialog.cpp:332
 msgid "New Note Template"
 msgstr "Novo modelo de nota"
 
@@ -1997,64 +1992,64 @@ msgstr "Salvar _título"
 msgid "Cannot create note"
 msgstr "Não foi possível criar a nota"
 
-#: src/notewindow.cpp:990
+#: src/notewindow.cpp:998
 msgid "_Highlight"
 msgstr "_Destacar"
 
-#: src/notewindow.cpp:994
+#: src/notewindow.cpp:1002
 msgid "_Normal"
 msgstr "_Normal"
 
-#: src/notewindow.cpp:995
+#: src/notewindow.cpp:1003
 msgid "S_mall"
 msgstr "_Pequeno"
 
-#: src/notewindow.cpp:996
+#: src/notewindow.cpp:1004
 msgid "_Large"
 msgstr "_Grande"
 
-#: src/notewindow.cpp:997
+#: src/notewindow.cpp:1005
 msgid "Hu_ge"
 msgstr "Enor_me"
 
-#: src/preferencesdialog.cpp:164
+#: src/preferencesdialog.cpp:161
 msgid "Gnote Preferences"
 msgstr "Preferências do Gnote"
 
-#: src/preferencesdialog.cpp:171
+#: src/preferencesdialog.cpp:168
 msgid "General"
 msgstr "Geral"
 
-#: src/preferencesdialog.cpp:172
+#: src/preferencesdialog.cpp:169
 msgid "Links"
 msgstr "Links"
 
 #. TRANSLATORS: Addin category.
-#: src/preferencesdialog.cpp:173 src/sharp/pluginsmodel.cpp:205
+#: src/preferencesdialog.cpp:170 src/sharp/pluginsmodel.cpp:256
 msgid "Synchronization"
 msgstr "Sincronização"
 
-#: src/preferencesdialog.cpp:174
+#: src/preferencesdialog.cpp:171
 msgid "Plugins"
 msgstr "Plug-ins"
 
 #. Button to close dialog.
-#: src/preferencesdialog.cpp:178 src/preferencesdialog.cpp:766
-#: src/preferencesdialog.cpp:1003 src/preferencesdialog.cpp:1213
+#: src/preferencesdialog.cpp:175 src/preferencesdialog.cpp:741
+#: src/preferencesdialog.cpp:971 src/preferencesdialog.cpp:1181
 #: src/synchronization/syncdialog.cpp:343 src/utils.cpp:355
 msgid "_Close"
 msgstr "_Fechar"
 
-#: src/preferencesdialog.cpp:216
+#: src/preferencesdialog.cpp:217
 #, c-format
 msgid "Plugin %s is absent"
 msgstr "Plug-in %s está ausente"
 
-#: src/preferencesdialog.cpp:268
+#: src/preferencesdialog.cpp:266
 msgid "_Spell check while typing"
 msgstr "_Verificação ortográfica ao digitar"
 
-#: src/preferencesdialog.cpp:269
+#: src/preferencesdialog.cpp:267
 msgid ""
 "Misspellings will be underlined in red, with correct spelling suggestions "
 "shown in the context menu."
@@ -2063,58 +2058,58 @@ msgstr ""
 "ortografia mostradas no menu de contexto."
 
 #. Auto bulleted list
-#: src/preferencesdialog.cpp:279
+#: src/preferencesdialog.cpp:277
 msgid "Enable auto-_bulleted lists"
 msgstr "Habilitar listas _marcadas automaticamente"
 
-#: src/preferencesdialog.cpp:280
+#: src/preferencesdialog.cpp:278
 msgid "Start new bulleted list by starting new line with character \"-\"."
 msgstr ""
 "Iniciar nova lista de marcadores ao iniciar nova linha com o caractere “-”."
 
 #. Custom font...
-#: src/preferencesdialog.cpp:286
+#: src/preferencesdialog.cpp:282
 msgid "Use custom _font"
 msgstr "Utilizar _fonte personalizada"
 
 #. Note renaming behavior
-#: src/preferencesdialog.cpp:300
+#: src/preferencesdialog.cpp:293
 msgid "When renaming a linked note: "
 msgstr "﻿Ao renomear uma nota vinculada: "
 
-#: src/preferencesdialog.cpp:304
+#: src/preferencesdialog.cpp:297
 msgid "Ask me what to do"
 msgstr "﻿Pergunte-me o que fazer"
 
-#: src/preferencesdialog.cpp:305
+#: src/preferencesdialog.cpp:298
 msgid "Never rename links"
 msgstr "﻿Nunca renomear os vínculos"
 
-#: src/preferencesdialog.cpp:306
+#: src/preferencesdialog.cpp:299
 msgid "Always rename links"
 msgstr "﻿Sempre renomear os vínculos"
 
 #. Color scheme
-#: src/preferencesdialog.cpp:319
+#: src/preferencesdialog.cpp:312
 msgid "Color Scheme: "
 msgstr "Esquema de cores: "
 
 #. TRANSLATORS: Option to follow the system color scheme setting
-#: src/preferencesdialog.cpp:323
+#: src/preferencesdialog.cpp:316
 msgid "Follow the System"
 msgstr "Seguir o sistema"
 
 #. TRANSLATORS: Option to use dark variant of the theme
-#: src/preferencesdialog.cpp:325
+#: src/preferencesdialog.cpp:318
 msgid "Dark"
 msgstr "Escuro"
 
 #. TRANSLATORS: Option to use light variant of the theme
-#: src/preferencesdialog.cpp:327
+#: src/preferencesdialog.cpp:320
 msgid "Light"
 msgstr "Claro"
 
-#: src/preferencesdialog.cpp:340
+#: src/preferencesdialog.cpp:333
 msgid ""
 "Use the new note template to specify the text that should be used when "
 "creating a new note."
@@ -2122,27 +2117,27 @@ msgstr ""
 "Usar o modelo de nova nota para especificar o texto que deve ser usado ao "
 "criar uma nova nota."
 
-#: src/preferencesdialog.cpp:345
+#: src/preferencesdialog.cpp:338
 msgid "Open New Note Template"
 msgstr "Abrir o modelo de nova nota"
 
 #. internal links
-#: src/preferencesdialog.cpp:390
+#: src/preferencesdialog.cpp:382
 msgid "_Automatically link to notes"
 msgstr "_Vincular automaticamente a notas"
 
-#: src/preferencesdialog.cpp:391
+#: src/preferencesdialog.cpp:383
 msgid "Enable this option to create a link when text matches note title."
 msgstr ""
 "Habilite esta opção para criar um link quando o texto coincidir com o título "
 "da nota."
 
 #. URLs
-#: src/preferencesdialog.cpp:397
+#: src/preferencesdialog.cpp:387
 msgid "Create links for _URLs"
 msgstr "Criar links para _URLs"
 
-#: src/preferencesdialog.cpp:398
+#: src/preferencesdialog.cpp:388
 msgid ""
 "Enable this option to create links for URLs. Clicking will open URL with "
 "appropriate program."
@@ -2151,11 +2146,11 @@ msgstr ""
 "aquela URL com o programa apropriado."
 
 #. WikiWords...
-#: src/preferencesdialog.cpp:405
+#: src/preferencesdialog.cpp:392
 msgid "Highlight _WikiWords"
 msgstr "Destacar palavras _Wiki"
 
-#: src/preferencesdialog.cpp:406
+#: src/preferencesdialog.cpp:393
 msgid ""
 "Enable this option to highlight words <b>ThatLookLikeThis</b>. Clicking the "
 "word will create a note with that name."
@@ -2163,62 +2158,62 @@ msgstr ""
 "Habilite essa opção para destacar palavras <b>QueSeParecemComEsta</b>. Ao "
 "clicar na palavra uma nota com aquele nome será criada."
 
-#: src/preferencesdialog.cpp:427
+#: src/preferencesdialog.cpp:412
 msgid "Ser_vice:"
 msgstr "Ser_viço:"
 
-#: src/preferencesdialog.cpp:492
+#: src/preferencesdialog.cpp:477
 msgid "Automatic background s_ync interval (minutes)"
 msgstr "Intervalo de sin_cronização automática em segundo plano (minutos)"
 
 #. "Advanced..." button to bring up extra sync config dialog
-#: src/preferencesdialog.cpp:514
+#: src/preferencesdialog.cpp:499
 msgid "_Advanced..."
 msgstr "_Avançado…"
 
-#: src/preferencesdialog.cpp:519
+#: src/preferencesdialog.cpp:504
 msgid "Clear"
 msgstr "Limpar"
 
-#: src/preferencesdialog.cpp:547 src/preferencesdialog.cpp:1024
+#: src/preferencesdialog.cpp:532 src/preferencesdialog.cpp:992
 msgid "Not configurable"
 msgstr "Não configurável"
 
-#: src/preferencesdialog.cpp:567
+#: src/preferencesdialog.cpp:552
 msgid "The following plugins are installed:"
 msgstr "Os seguintes plug-ins estão instalados:"
 
-#: src/preferencesdialog.cpp:591
+#: src/preferencesdialog.cpp:575
 msgid "_Enable"
 msgstr "_Habilitar"
 
-#: src/preferencesdialog.cpp:596
+#: src/preferencesdialog.cpp:580
 msgid "_Disable"
 msgstr "_Desabilitar"
 
-#: src/preferencesdialog.cpp:606
+#: src/preferencesdialog.cpp:590
 msgid "In_formation"
 msgstr "In_formatação"
 
-#: src/preferencesdialog.cpp:746
+#: src/preferencesdialog.cpp:721
 msgid "Not Implemented"
 msgstr "Não implementado"
 
 #. TRANSLATORS: %1 is the placeholder for the addin name.
-#: src/preferencesdialog.cpp:763
+#: src/preferencesdialog.cpp:738
 msgid "%1 Preferences"
 msgstr "Preferências de %1"
 
-#: src/preferencesdialog.cpp:859
+#: src/preferencesdialog.cpp:827
 msgid "Choose Note Font"
 msgstr "Escolha a fonte das notas"
 
 #. Create dialog
-#: src/preferencesdialog.cpp:952
+#: src/preferencesdialog.cpp:920
 msgid "Other Synchronization Options"
 msgstr "Outras opções de sincronização"
 
-#: src/preferencesdialog.cpp:955
+#: src/preferencesdialog.cpp:923
 msgid ""
 "When a conflict is detected between a local note and a note on the "
 "configured synchronization server:"
@@ -2226,23 +2221,23 @@ msgstr ""
 "Quando for detectado um conflito entre uma nota local e no servidor de "
 "sincronização configurados:"
 
-#: src/preferencesdialog.cpp:959
+#: src/preferencesdialog.cpp:927
 msgid "Always ask me what to do"
 msgstr "Pergunte-me sempre o que fazer"
 
-#: src/preferencesdialog.cpp:960
+#: src/preferencesdialog.cpp:928
 msgid "Rename my local note"
 msgstr "Renomear minha nota local"
 
-#: src/preferencesdialog.cpp:962
+#: src/preferencesdialog.cpp:930
 msgid "Replace my local note with the server's update"
 msgstr "Substituir minha nota local com a atualização do servidor"
 
-#: src/preferencesdialog.cpp:1083
+#: src/preferencesdialog.cpp:1051
 msgid "Are you sure?"
 msgstr "Tem certeza?"
 
-#: src/preferencesdialog.cpp:1084
+#: src/preferencesdialog.cpp:1052
 msgid ""
 "Clearing your synchronization settings is not recommended.  You may be "
 "forced to synchronize all of your notes again when you save new settings."
@@ -2251,11 +2246,11 @@ msgstr ""
 "forçado para sincronizar todas as notas novamente quando você salva as novas "
 "configurações."
 
-#: src/preferencesdialog.cpp:1095
+#: src/preferencesdialog.cpp:1063
 msgid "Resetting Synchronization Settings"
 msgstr "Redefinir as configurações de sincronização"
 
-#: src/preferencesdialog.cpp:1096
+#: src/preferencesdialog.cpp:1064
 msgid ""
 "You have disabled the configured synchronization service.  Your "
 "synchronization settings will now be cleared.  You may be forced to "
@@ -2265,11 +2260,11 @@ msgstr ""
 "de sincronização serão apagadas agora. Você pode ser forçado a sincronizar "
 "todas as suas notas novamente quando salvar novas configurações."
 
-#: src/preferencesdialog.cpp:1158
+#: src/preferencesdialog.cpp:1126
 msgid "Connection successful"
 msgstr "Conexão realizada com sucesso"
 
-#: src/preferencesdialog.cpp:1159
+#: src/preferencesdialog.cpp:1127
 msgid ""
 "Gnote is ready to synchronize your notes. Would you like to synchronize them "
 "now?"
@@ -2277,7 +2272,7 @@ msgstr ""
 "Gnote está pronto a sincronizar suas notas. Gostaria de sincronizá-las agora?"
 
 #. TRANSLATORS: %1 is the placeholder for the log file path.
-#: src/preferencesdialog.cpp:1185
+#: src/preferencesdialog.cpp:1153
 msgid ""
 "Please check your information and try again.  The log file %1 may contain "
 "more information about the error."
@@ -2285,19 +2280,19 @@ msgstr ""
 "Por favor, verifique suas informações e tente novamente.  O arquivo de log "
 "%1 pode conter mais informações sobre o erro."
 
-#: src/preferencesdialog.cpp:1190
+#: src/preferencesdialog.cpp:1158
 msgid "Error connecting"
 msgstr "Erro ao conectar"
 
-#: src/preferencesdialog.cpp:1255
+#: src/preferencesdialog.cpp:1223
 msgid "Version:"
 msgstr "Versão:"
 
-#: src/preferencesdialog.cpp:1258
+#: src/preferencesdialog.cpp:1226
 msgid "Author:"
 msgstr "Autor:"
 
-#: src/preferencesdialog.cpp:1262
+#: src/preferencesdialog.cpp:1230
 msgid "Copyright:"
 msgstr "Copyright:"
 
@@ -2407,35 +2402,35 @@ msgstr "Erro ao carregar %s"
 msgid "Error getting symbol dynamic_module_instanciate: %s"
 msgstr "Erro ao obter o símbolo dynamic_module_instanciate: %s"
 
-#: src/sharp/pluginsmodel.cpp:176
+#: src/sharp/pluginsmodel.cpp:227
 msgid "Name"
 msgstr "Nome"
 
-#: src/sharp/pluginsmodel.cpp:179
+#: src/sharp/pluginsmodel.cpp:230
 msgid "Version"
 msgstr "Versão"
 
-#: src/sharp/pluginsmodel.cpp:181
+#: src/sharp/pluginsmodel.cpp:232
 msgid "Category"
 msgstr "Categoria"
 
 #. TRANSLATORS: Addin category.
-#: src/sharp/pluginsmodel.cpp:196
+#: src/sharp/pluginsmodel.cpp:247
 msgid "Formatting"
 msgstr "Formatação"
 
 #. TRANSLATORS: Addin category.
-#: src/sharp/pluginsmodel.cpp:199
+#: src/sharp/pluginsmodel.cpp:250
 msgid "Desktop integration"
 msgstr "Integração com a área de trabalho"
 
 #. TRANSLATORS: Addin category.
-#: src/sharp/pluginsmodel.cpp:202
+#: src/sharp/pluginsmodel.cpp:253
 msgid "Tools"
 msgstr "Ferramentas"
 
 #. TRANSLATORS: Addin category is unknown.
-#: src/sharp/pluginsmodel.cpp:209
+#: src/sharp/pluginsmodel.cpp:260
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -2862,6 +2857,13 @@ msgstr "Este título de nota já existe"
 #: src/watchers.cpp:306
 msgid "Check spelling"
 msgstr "Verificar ortografia"
+
+#~ msgid ""
+#~ "Use wdfs option \"-ac\" to accept SSL certificates without prompting the "
+#~ "user."
+#~ msgstr ""
+#~ "Usa a opção wdfs “-ac” para aceitar certificados SSL sem perguntar ao "
+#~ "usuário."
 
 #~ msgid "Run Gnote as GNOME Shell search provider."
 #~ msgstr "Executa o Gnote como provedor de pesquisa do GNOME Shell."
