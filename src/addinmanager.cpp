@@ -50,10 +50,6 @@ namespace gnote {
   do { m_builtin_ifaces.push_back(std::make_unique<sharp::IfaceFactory<klass>>()); \
   m_note_addin_infos.insert(std::make_pair(typeid(klass).name(), sharp::IfaceFactoryBase::Ref(*m_builtin_ifaces.back()))); } while(0)
 
-#define REGISTER_APP_ADDIN(klass) \
-  m_app_addins.insert(std::make_pair(typeid(klass).name(),        \
-                                     klass::create()))
-
 namespace {
   template <typename AddinType>
   Glib::ustring get_id_for_addin(const AbstractAddin & addin, const std::map<Glib::ustring, std::unique_ptr<AddinType>> & addins)
@@ -236,7 +232,7 @@ namespace {
       REGISTER_BUILTIN_NOTE_ADDIN(NoteUrlWatcher);
     }
     if(m_preferences.gnote.enable_auto_links) {
-      REGISTER_APP_ADDIN(AppLinkWatcher);
+      register_app_plugin<AppLinkWatcher>();
       REGISTER_BUILTIN_NOTE_ADDIN(NoteLinkWatcher);
     }
     if(m_preferences.gnote.enable_wikiwords) {
@@ -246,7 +242,7 @@ namespace {
     REGISTER_BUILTIN_NOTE_ADDIN(NoteTagsWatcher);
     REGISTER_BUILTIN_NOTE_ADDIN(notebooks::NotebookNoteAddin);
    
-    REGISTER_APP_ADDIN(notebooks::NotebookApplicationAddin);
+    register_app_plugin<notebooks::NotebookApplicationAddin>();
 
     Glib::ustring global_path = LIBDIR "/" PACKAGE_NAME "/plugins/" PACKAGE_VERSION;
     Glib::ustring local_path = m_gnote_conf_dir + "/plugins";
