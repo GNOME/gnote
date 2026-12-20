@@ -46,10 +46,6 @@
 
 namespace gnote {
 
-#define REGISTER_BUILTIN_NOTE_ADDIN(klass) \
-  do { m_builtin_ifaces.push_back(std::make_unique<sharp::IfaceFactory<klass>>()); \
-  m_note_addin_infos.insert(std::make_pair(typeid(klass).name(), sharp::IfaceFactoryBase::Ref(*m_builtin_ifaces.back()))); } while(0)
-
 namespace {
   template <typename AddinType>
   Glib::ustring get_id_for_addin(const AbstractAddin & addin, const std::map<Glib::ustring, std::unique_ptr<AddinType>> & addins)
@@ -226,21 +222,21 @@ namespace {
     setup_app_addin<AppLinkWatcher>(m_preferences.gnote.enable_auto_links);
     setup_note_addin<NoteWikiWatcher>(m_preferences.gnote.enable_wikiwords);
 
-    REGISTER_BUILTIN_NOTE_ADDIN(NoteRenameWatcher);
-    REGISTER_BUILTIN_NOTE_ADDIN(NoteSpellChecker);
+    register_builtin_plugin_factory<NoteRenameWatcher>();
+    register_builtin_plugin_factory<NoteSpellChecker>();
     if(m_preferences.gnote.enable_url_links) {
-      REGISTER_BUILTIN_NOTE_ADDIN(NoteUrlWatcher);
+      register_builtin_plugin_factory<NoteUrlWatcher>();
     }
     if(m_preferences.gnote.enable_auto_links) {
       register_app_plugin<AppLinkWatcher>();
-      REGISTER_BUILTIN_NOTE_ADDIN(NoteLinkWatcher);
+      register_builtin_plugin_factory<NoteLinkWatcher>();
     }
     if(m_preferences.gnote.enable_wikiwords) {
-      REGISTER_BUILTIN_NOTE_ADDIN(NoteWikiWatcher);
+      register_builtin_plugin_factory<NoteWikiWatcher>();
     }
-    REGISTER_BUILTIN_NOTE_ADDIN(MouseHandWatcher);
-    REGISTER_BUILTIN_NOTE_ADDIN(NoteTagsWatcher);
-    REGISTER_BUILTIN_NOTE_ADDIN(notebooks::NotebookNoteAddin);
+    register_builtin_plugin_factory<MouseHandWatcher>();
+    register_builtin_plugin_factory<NoteTagsWatcher>();
+    register_builtin_plugin_factory<notebooks::NotebookNoteAddin>();
    
     register_app_plugin<notebooks::NotebookApplicationAddin>();
 
