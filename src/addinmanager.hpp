@@ -97,6 +97,18 @@ private:
     {
       m_app_addins.insert(std::make_pair(typeid(PluginClass).name(), PluginClass::create()));
     }
+  template<typename PluginClass>
+  void register_builtin_plugin_factory()
+    {
+      m_builtin_ifaces.push_back(std::make_unique<sharp::IfaceFactory<PluginClass>>());
+      std::optional<std::reference_wrapper<PluginClass>> deductor;
+      register_builtin_plugin_factory<PluginClass>(sharp::IfaceFactoryBase::Ref(*m_builtin_ifaces.back()), deductor);
+    }
+  template<typename PluginClass>
+  void register_builtin_plugin_factory(sharp::IfaceFactoryBase::Ref factory, std::optional<std::reference_wrapper<NoteAddin>>)
+    {
+      m_note_addin_infos.insert(std::make_pair(typeid(PluginClass).name(), factory));
+    }
 
   void register_addin_actions() const;
   template<typename PluginClass>
