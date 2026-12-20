@@ -42,6 +42,7 @@ libgnote_sources = [
   'noterenamedialog.cpp',
   'notetag.cpp',
   'note.cpp',
+  'noteviewplugin.cpp',
   'notewindow.cpp',
   'popoverwidgets.cpp',
   'preferences.cpp',
