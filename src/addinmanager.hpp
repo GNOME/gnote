@@ -91,6 +91,13 @@ private:
   void initialize_sharp_addins();
   void add_module_addins(const Glib::ustring & mod_id, sharp::DynamicModule * dmod);
   AddinInfo get_info_for_module(const Glib::ustring & module) const;
+
+  template<typename PluginClass>
+  void register_app_plugin()
+    {
+      m_app_addins.insert(std::make_pair(typeid(PluginClass).name(), PluginClass::create()));
+    }
+
   void register_addin_actions() const;
   template<typename PluginClass>
   void setup_note_addin(Preferences::MonitoredSetting<bool> &setting);
