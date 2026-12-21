@@ -401,7 +401,7 @@ namespace {
 
   sync::SyncServiceAddin *AddinManager::get_sync_service_addin(const Glib::ustring & id) const
   {
-    const IdSyncServiceAddinMap::const_iterator iter = m_sync_service_addins.find(id);
+    auto iter = m_sync_service_addins.find(id);
     if(iter != m_sync_service_addins.end()) {
       return iter->second.get();
     }
@@ -444,12 +444,11 @@ namespace {
 
   void AddinManager::initialize_sync_service_addins() const
   {
-    for(IdSyncServiceAddinMap::const_iterator iter = m_sync_service_addins.begin();
-        iter != m_sync_service_addins.end(); ++iter) {
+    for(const auto &iter : m_sync_service_addins) {
       sync::SyncServiceAddin *addin = NULL;
       try {
-        addin = iter->second.get();
-        const sharp::DynamicModule *dmod = m_module_manager.get_module(iter->first);
+        addin = iter.second.get();
+        const sharp::DynamicModule *dmod = m_module_manager.get_module(iter.first);
         if(!dmod || dmod->is_enabled()) {
           addin->initialize(m_gnote, m_gnote.sync_manager());
         }
