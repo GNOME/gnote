@@ -384,8 +384,7 @@ namespace {
   ApplicationAddin * AddinManager::get_application_addin(
                                      const Glib::ustring & id) const
   {
-    const IdImportAddinMap::const_iterator import_iter
-      = m_import_addins.find(id);
+    auto import_iter = m_import_addins.find(id);
 
     if (m_import_addins.end() != import_iter)
       return import_iter->second.get();
