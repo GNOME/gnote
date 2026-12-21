@@ -307,27 +307,23 @@ namespace {
       m_note_addin_infos.insert(std::make_pair(mod_id, f.value()));
     }
 
-    f = dmod->query_interface(AddinPreferenceFactoryBase::IFACE_NAME);
-    if(f) {
-      AddinPreferenceFactoryBase * factory = dynamic_cast<AddinPreferenceFactoryBase*>((*f)());
-      m_addin_prefs.insert(std::make_pair(mod_id, factory));
-    }
+    query_plugin_interface<AddinPreferenceFactoryBase>(mod_id, *dmod, m_addin_prefs);
+    query_plugin_interface<ImportAddin>(mod_id, *dmod, m_import_addins);
+    query_plugin_interface<ApplicationAddin>(mod_id, *dmod, m_app_addins);
+    query_plugin_interface<sync::SyncServiceAddin>(mod_id, *dmod, m_sync_service_addins);
+  }
 
-    f = dmod->query_interface(ImportAddin::IFACE_NAME);
-    if(f) {
-      ImportAddin * addin = dynamic_cast<ImportAddin*>((*f)());
-      m_import_addins.insert(std::make_pair(mod_id, addin));
-    }
-
-    f = dmod->query_interface(ApplicationAddin::IFACE_NAME);
-    if(f) {
-      ApplicationAddin * addin = dynamic_cast<ApplicationAddin*>((*f)());
-      m_app_addins.insert(std::make_pair(mod_id, addin));
-    }
-    f = dmod->query_interface(sync::SyncServiceAddin::IFACE_NAME);
-    if(f) {
-      sync::SyncServiceAddin * addin = dynamic_cast<sync::SyncServiceAddin*>((*f)());
-      m_sync_service_addins.insert(std::make_pair(mod_id, addin));
+  template<typename T>
+  void AddinManager::query_plugin_interface(const Glib::ustring &mod_id, sharp::DynamicModule &dmod, IdPluginMap<T> &plugin_map)
+  {
+    if(auto f = dmod.query_interface(T::IFACE_NAME)) {
+      if(auto addin = dynamic_cast<T*>((*f)())) {
+        plugin_map.insert(std::make_pair(mod_id, addin));
+      }
+      else {
+        ERR_OUT("Failed to create plugin of type %s from interface %s for module %s",
+          typeid(T).name(), T::IFACE_NAME, mod_id.c_str());
+      }
     }
   }
 

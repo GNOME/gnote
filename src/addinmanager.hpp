@@ -95,6 +95,9 @@ private:
   void add_module_addins(const Glib::ustring & mod_id, sharp::DynamicModule * dmod);
   AddinInfo get_info_for_module(const Glib::ustring & module) const;
 
+  template<typename T>
+  void query_plugin_interface(const Glib::ustring &mod_id, sharp::DynamicModule &dmod, IdPluginMap<T> &plugin_map);
+
   template<typename PluginClass>
   void register_app_plugin()
     {
