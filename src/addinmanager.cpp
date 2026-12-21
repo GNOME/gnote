@@ -549,7 +549,7 @@ namespace {
 
   Gtk::Widget * AddinManager::create_addin_preference_widget(const Glib::ustring & id)
   {
-    IdAddinPrefsMap::const_iterator iter = m_addin_prefs.find(id);
+    auto iter = m_addin_prefs.find(id);
     if(iter != m_addin_prefs.end()) {
       return iter->second->create_preference_widget(m_gnote, m_gnote.preferences(), m_note_manager);
     }
