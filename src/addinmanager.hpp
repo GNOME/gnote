@@ -84,6 +84,9 @@ public:
 
   Gtk::Widget *create_addin_preference_widget(const Glib::ustring & id);
 private:
+  template<typename T>
+  using IdPluginMap = std::map<Glib::ustring, std::unique_ptr<T>>;
+
   void load_addin_infos(const Glib::ustring & global_path, const Glib::ustring & local_path);
   void load_addin_infos(const Glib::ustring & path);
   void load_note_addin(const Glib::ustring &id, sharp::IfaceFactoryBase &f);
@@ -136,12 +139,9 @@ private:
   /// TODO: make sure it is removed if the dynamic module is unloaded.
   typedef std::map<Glib::ustring, sharp::IfaceFactoryBase::Ref> IdInfoMap;
   IdInfoMap                                m_note_addin_infos;
-  typedef std::map<Glib::ustring, std::unique_ptr<sync::SyncServiceAddin>> IdSyncServiceAddinMap;
-  IdSyncServiceAddinMap                    m_sync_service_addins;
-  typedef std::map<Glib::ustring, std::unique_ptr<ImportAddin>> IdImportAddinMap;
-  IdImportAddinMap                         m_import_addins;
-  typedef std::map<Glib::ustring, std::unique_ptr<AddinPreferenceFactoryBase>> IdAddinPrefsMap;
-  IdAddinPrefsMap                          m_addin_prefs;
+  IdPluginMap<sync::SyncServiceAddin> m_sync_service_addins;
+  IdPluginMap<ImportAddin> m_import_addins;
+  IdPluginMap<AddinPreferenceFactoryBase> m_addin_prefs;
   sigc::signal<void()> m_application_addin_list_changed;
 };
 
