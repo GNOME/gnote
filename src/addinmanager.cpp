@@ -302,9 +302,10 @@ namespace {
 
   void AddinManager::add_module_addins(const Glib::ustring & mod_id, sharp::DynamicModule * dmod)
   {
-    auto f = dmod->query_interface(NoteAddin::IFACE_NAME);
-    if(f && dmod->is_enabled()) {
-      m_note_addin_infos.insert(std::make_pair(mod_id, f.value()));
+    if(dmod->is_enabled()) {
+      if(auto f = dmod->query_interface(NoteAddin::IFACE_NAME)) {
+        m_note_addin_infos.insert(std::make_pair(mod_id, f.value()));
+      }
     }
 
     query_plugin_interface<AddinPreferenceFactoryBase>(mod_id, *dmod, m_addin_prefs);
