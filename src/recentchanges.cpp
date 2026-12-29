@@ -795,13 +795,9 @@ namespace gnote {
 
   void NoteRecentChanges::on_foreground_embedded(EmbeddableWidget & widget)
   {
-    try {
-      widget.foreground();
-      widget.size_internals();
-      update_toolbar(widget);
-    }
-    catch(std::bad_cast&) {
-    }
+    widget.foreground();
+    widget.size_internals();
+    update_toolbar(widget);
   }
 
   void NoteRecentChanges::background_embedded(EmbeddableWidget & widget)
