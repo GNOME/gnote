@@ -18,11 +18,47 @@
 */
 
 
+#include <stdexcept>
+
 #include "noteviewplugin.hpp"
 
 namespace gnote {
 
 const char *NoteViewPlugin::IFACE_NAME = "gnote::NoteViewPlugin";
+
+
+NoteViewPlugin::NoteViewPlugin()
+  : m_note_view(nullptr)
+{
+}
+
+void NoteViewPlugin::bind(NoteWindow &window)
+{
+  if(m_note_view) {
+    if(m_note_view != &window) {
+      throw std::logic_error("Setting window after it has been set already");
+    }
+  }
+
+  m_note_view = &window;
+  on_bind();
+}
+
+void NoteViewPlugin::unbind()
+{
+  if(m_note_view) {
+    on_unbind();
+    m_note_view = nullptr;
+  }
+}
+
+NoteWindow &NoteViewPlugin::get_window()
+{
+  if(!m_note_view) {
+    throw std::runtime_error("Calling get_window when window hasn't been set");
+  }
+  return *m_note_view;
+}
 
 }
 

@@ -26,11 +26,24 @@
 
 namespace gnote {
 
+class NoteWindow;
+
 class NoteViewPlugin
   : public AbstractAddin
 {
 public:
   static const char *IFACE_NAME;
+
+  NoteViewPlugin();
+  void bind(NoteWindow&);
+  void unbind();
+protected:
+  virtual void on_bind() = 0;
+  virtual void on_unbind() {}
+
+  NoteWindow &get_window();
+private:
+  NoteWindow *m_note_view;
 };
 
 }
