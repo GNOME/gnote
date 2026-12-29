@@ -32,6 +32,7 @@
 #include "addininfo.hpp"
 #include "note.hpp"
 #include "noteaddin.hpp"
+#include "noteviewplugin.hpp"
 #include "importaddin.hpp"
 #include "preferences.hpp"
 
@@ -111,6 +112,11 @@ private:
       register_builtin_plugin_factory<PluginClass>(sharp::IfaceFactoryBase::Ref(*m_builtin_ifaces.back()), deductor);
     }
   template<typename PluginClass>
+  void register_builtin_plugin_factory(sharp::IfaceFactoryBase::Ref factory, std::optional<std::reference_wrapper<NoteViewPlugin>>)
+    {
+      m_note_view_plugin_infos.insert(std::make_pair(typeid(PluginClass).name(), factory));
+    }
+  template<typename PluginClass>
   void register_builtin_plugin_factory(sharp::IfaceFactoryBase::Ref factory, std::optional<std::reference_wrapper<NoteAddin>>)
     {
       m_note_addin_infos.insert(std::make_pair(typeid(PluginClass).name(), factory));
@@ -142,6 +148,7 @@ private:
   /// TODO: make sure it is removed if the dynamic module is unloaded.
   typedef std::map<Glib::ustring, sharp::IfaceFactoryBase::Ref> IdInfoMap;
   IdInfoMap                                m_note_addin_infos;
+  IdInfoMap m_note_view_plugin_infos;
   IdPluginMap<sync::SyncServiceAddin> m_sync_service_addins;
   IdPluginMap<ImportAddin> m_import_addins;
   IdPluginMap<AddinPreferenceFactoryBase> m_addin_prefs;
