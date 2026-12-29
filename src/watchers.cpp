@@ -27,8 +27,6 @@
 #include <glibmm/i18n.h>
 #include <glibmm/stringutils.h>
 #include <gtkmm/eventcontrollerfocus.h>
-#include <gtkmm/eventcontrollermotion.h>
-#include <gtkmm/gestureclick.h>
 
 #include "sharp/string.hpp"
 #include "debug.hpp"
@@ -1044,28 +1042,15 @@ namespace gnote {
   }
 
 
-  NoteAddin * MouseHandWatcher::create()
+  NoteViewPlugin *MouseHandWatcher::create()
   {
-    return new MouseHandWatcher();
+    return new MouseHandWatcher;
   }
 
 
-  void MouseHandWatcher::initialize ()
+  void MouseHandWatcher::on_bind()
   {
-    // Do nothing.
-    
-  }
- 
-  
-  void MouseHandWatcher::shutdown ()
-  {
-    // Do nothing.
-  }
-  
-
-  void MouseHandWatcher::on_note_opened()
-  {
-    Gtk::TextView *editor = get_window()->editor();
+    Gtk::TextView *editor = get_window().editor();
     auto motion_ctrl = Gtk::EventControllerMotion::create();
     motion_ctrl->signal_motion()
       .connect(sigc::mem_fun(*this, &MouseHandWatcher::on_editor_motion), false);
@@ -1073,13 +1058,11 @@ namespace gnote {
     auto & key_ctrl = dynamic_cast<NoteEditor*>(editor)->key_controller();
     key_ctrl.signal_key_pressed()
       .connect(sigc::mem_fun(*this, &MouseHandWatcher::on_editor_key_press), false);
-    auto click_ctrl = Gtk::GestureClick::create();
-    click_ctrl->set_button(1);
-    click_ctrl->signal_released()
-      .connect([this, click_ctrl](int, double x, double y) {
-        on_button_release(x, y, click_ctrl->get_current_event_state());
-      }, false);
-    editor->add_controller(click_ctrl);
+    m_click_ctrl = Gtk::GestureClick::create();
+    m_click_ctrl->set_button(1);
+    m_click_ctrl->signal_released()
+      .connect(sigc::mem_fun(*this, &MouseHandWatcher::on_gesture_release), false);
+    editor->add_controller(m_click_ctrl);
   }
 
   bool MouseHandWatcher::on_editor_key_press(guint keyval, guint, Gdk::ModifierType modifier)
@@ -1093,13 +1076,15 @@ namespace gnote {
       if(Gdk::ModifierType::CONTROL_MASK == (modifier & Gdk::ModifierType::CONTROL_MASK)) {
         break;
       }
+      NoteWindow &window = get_window();
+      auto buffer = window.note().get_buffer();
 
-      Gtk::TextIter iter = get_buffer()->get_iter_at_mark(get_buffer()->get_insert());
+      Gtk::TextIter iter = buffer->get_iter_at_mark(buffer->get_insert());
 
       for(const auto & tag : iter.get_tags()) {
         if(NoteTagTable::tag_is_activatable(tag)) {
           if(auto note_tag = std::dynamic_pointer_cast<NoteTag>(tag)) {
-            retval = note_tag->activate(*dynamic_cast<NoteEditor*>(get_window()->editor()), iter);
+            retval = note_tag->activate(*dynamic_cast<NoteEditor*>(window.editor()), iter);
             if(retval) {
               break;
             }
@@ -1111,14 +1096,16 @@ namespace gnote {
     default:
       break;
     }
+
     return retval;
   }
 
 
   void MouseHandWatcher::on_editor_motion(double x, double y)
   {
+    NoteWindow &window = get_window();
+    auto editor = window.editor();
     bool hovering = false;
-    auto editor = get_window()->editor();
 
     // Figure out if we're on a link by getting the text
     // iter at the mouse point, and checking for tags that
@@ -1150,6 +1137,12 @@ namespace gnote {
   }
 
 
+  void MouseHandWatcher::on_gesture_release(int, double x, double y)
+  {
+    on_button_release(x, y, m_click_ctrl->get_current_event_state());
+  }
+
+
   void MouseHandWatcher::on_button_release(double x, double y, Gdk::ModifierType state)
   {
     if(Gdk::ModifierType::CONTROL_MASK == (state & Gdk::ModifierType::CONTROL_MASK)) {
@@ -1159,7 +1152,10 @@ namespace gnote {
       return;
     }
 
-    auto editor = get_window()->editor();
+    auto editor = dynamic_cast<NoteEditor*>(get_window().editor());
+    if(!editor) {
+      return;
+    }
     int buffer_x, buffer_y;
     editor->window_to_buffer_coords(Gtk::TextWindowType::WIDGET, x, y, buffer_x, buffer_y);
     Gtk::TextIter iter;
@@ -1168,7 +1164,7 @@ namespace gnote {
     for(const auto & tag : iter.get_tags()) {
       if(NoteTagTable::tag_is_activatable(tag)) {
         if(auto note_tag = std::dynamic_pointer_cast<NoteTag>(tag)) {
-          if(note_tag->activate(*dynamic_cast<NoteEditor*>(get_window()->editor()), iter)) {
+          if(note_tag->activate(*editor, iter)) {
             break;
           }
         }

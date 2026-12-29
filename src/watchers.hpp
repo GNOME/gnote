@@ -36,11 +36,14 @@ extern "C" {
 
 #include <gdkmm/cursor.h>
 #include <glibmm/regex.h>
+#include <gtkmm/eventcontrollermotion.h>
+#include <gtkmm/gestureclick.h>
 #include <gtkmm/textiter.h>
 #include <gtkmm/texttag.h>
 
 #include "applicationaddin.hpp"
 #include "noteaddin.hpp"
+#include "noteviewplugin.hpp"
 #include "triehit.hpp"
 #include "utils.hpp"
 
@@ -247,13 +250,10 @@ namespace gnote {
 
 
   class MouseHandWatcher
-    : public NoteAddin
+    : public NoteViewPlugin
   {
   public:
-    static NoteAddin * create();    
-    virtual void initialize() override;
-    virtual void shutdown() override;
-    virtual void on_note_opened() override;
+    static NoteViewPlugin *create();
 
   protected:
     MouseHandWatcher()
@@ -261,16 +261,19 @@ namespace gnote {
       {
         _init_static();
       }
+    void on_bind() override;
   private:
     void _init_static();
     bool on_editor_key_press(guint, guint, Gdk::ModifierType);
     void on_editor_motion(double, double);
+    void on_gesture_release(int, double x, double y);
     void on_button_release(double, double, Gdk::ModifierType);
     bool m_hovering_on_link;
     static bool s_static_inited;
     static Glib::RefPtr<Gdk::Cursor> s_normal_cursor;
     static Glib::RefPtr<Gdk::Cursor> s_hand_cursor;
 
+    Glib::RefPtr<Gtk::GestureClick> m_click_ctrl;
   };
 
 
