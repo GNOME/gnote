@@ -123,6 +123,10 @@ public:
       m_width = width;
       m_height = height;
     }
+  Note &note() const
+    {
+      return m_note;
+    }
   Gtk::TextView * editor() const
     {
       return m_editor;
