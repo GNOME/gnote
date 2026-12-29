@@ -34,6 +34,7 @@
 
 #include "mainwindowembeds.hpp"
 #include "note.hpp"
+#include "noteviewplugin.hpp"
 #include "undo.hpp"
 #include "utils.hpp"
 #include "notebuffer.hpp"
@@ -202,6 +203,8 @@ private:
   Glib::ustring m_template_tag;
   Glib::ustring m_template_save_selection_tag;
   Glib::ustring m_template_save_title_tag;
+
+  std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> m_note_view_plugins;
 };
 
 

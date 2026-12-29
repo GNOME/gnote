@@ -48,6 +48,36 @@
 
 namespace gnote {
 
+  namespace {
+    void load_note_view_plugins(NoteWindow &window, NoteManagerBase &manager,
+      std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    {
+      NoteManager *note_manager = dynamic_cast<NoteManager*>(&manager);
+      if(!note_manager) {
+        return;
+      }
+
+      if(!note_view_plugins) {
+        note_view_plugins = note_manager->get_addin_manager().load_plugins_for_note_view();
+        for(auto &plugin : note_view_plugins.value()) {
+          plugin->bind(window);
+        }
+      }
+    }
+
+    void unload_note_view_plugins(NoteWindow &window, NoteManagerBase &manager,
+      std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    {
+      if(!note_view_plugins) {
+        return;
+      }
+
+      for(auto &plugin : note_view_plugins.value()) {
+        plugin->unbind();
+      }
+    }
+  }
+
   NoteWindow::NoteWindow(Note & note, IGnote & g)
     : m_note(note)
     , m_gnote(g)
@@ -89,6 +119,7 @@ namespace gnote {
 
   NoteWindow::~NoteWindow()
   {
+    unload_note_view_plugins(*this, m_note.manager(), m_note_view_plugins);
     // make sure editor is NULL. See bug 586084
     m_editor = NULL;
   }
@@ -117,6 +148,7 @@ namespace gnote {
     }
 
     connect_actions(host());
+    load_note_view_plugins(*this, m_note.manager(), m_note_view_plugins);
   }
 
   void NoteWindow::background()
