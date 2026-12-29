@@ -306,6 +306,9 @@ namespace {
       if(auto f = dmod->query_interface(NoteAddin::IFACE_NAME)) {
         m_note_addin_infos.insert(std::make_pair(mod_id, f.value()));
       }
+      if(auto f = dmod->query_interface(NoteViewPlugin::IFACE_NAME)) {
+        m_note_view_plugin_infos.insert(std::make_pair(mod_id, f.value()));
+      }
     }
 
     query_plugin_interface<AddinPreferenceFactoryBase>(mod_id, *dmod, m_addin_prefs);
