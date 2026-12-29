@@ -64,6 +64,7 @@ public:
     }
 
   void load_addins_for_note(NoteBase &);
+  std::vector<std::unique_ptr<NoteViewPlugin>> load_plugins_for_note_view();
   std::vector<NoteAddin*> get_note_addins(const NoteBase &) const;
   ApplicationAddin *get_application_addin(const Glib::ustring & id) const;
   sync::SyncServiceAddin *get_sync_service_addin(const Glib::ustring & id) const;

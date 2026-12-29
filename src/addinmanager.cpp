@@ -368,6 +368,23 @@ namespace {
     }
   }
 
+  std::vector<std::unique_ptr<NoteViewPlugin>> AddinManager::load_plugins_for_note_view()
+  {
+    std::vector<std::unique_ptr<NoteViewPlugin>> plugins;
+    for(auto &info : m_note_view_plugin_infos) {
+      auto iface = info.second();
+      if(auto plugin = dynamic_cast<NoteViewPlugin*>(iface)) {
+        plugins.emplace_back(plugin);
+      }
+      else {
+        ERR_OUT("Wrong type for the interface: %s", typeid(*iface).name());
+        delete iface;
+      }
+    }
+
+    return plugins;
+  }
+
   std::vector<NoteAddin*> AddinManager::get_note_addins(const NoteBase & note) const
   {
     std::vector<NoteAddin*> addins;
