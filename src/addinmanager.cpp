@@ -36,6 +36,7 @@
 #include "debug.hpp"
 #include "iactionmanager.hpp"
 #include "ignote.hpp"
+#include "notewindow.hpp"
 #include "watchers.hpp"
 #include "notebooks/notebookapplicationaddin.hpp"
 #include "notebooks/notebooknoteaddin.hpp"
@@ -153,6 +154,68 @@ namespace {
         id_addin_map.erase(it);
       }
     }
+  }
+
+  void AddinManager::add_note_view_plugin_info(const Glib::ustring &id, const sharp::DynamicModule *dmod)
+  {
+    auto iter = m_note_view_plugin_infos.find(id);
+    if(m_note_view_plugin_infos.end() != iter) {
+      ERR_OUT("Note view plugin infor %s already present", id.c_str());
+      return;
+    }
+
+    auto f = dmod->query_interface(NoteViewPlugin::IFACE_NAME);
+    if(!f) {
+      ERR_OUT(_("%s does not implement %s"), id.c_str(), NoteViewPlugin::IFACE_NAME);
+      return;
+    }
+
+    DBG_OUT_2("Loading note view plugin %s for each open note", id.c_str());
+    m_note_view_plugin_infos.insert(std::make_pair(id, f.value()));
+    m_note_manager.for_each([&f](NoteBase &n) {
+      auto &note = static_cast<Note&>(n);
+      if(note.has_window()) {
+        auto p = f.value()();
+        if(auto plugin = dynamic_cast<NoteViewPlugin*>(p)) {
+          note.get_window()->add_plugin(std::unique_ptr<NoteViewPlugin>(plugin));
+        }
+        else {
+          ERR_OUT("Created plugin in not NoteViewPlugin");
+          if(p) {
+            delete p;
+          }
+        }
+      }
+    });
+  }
+
+  void AddinManager::erase_note_view_plugin_info(const Glib::ustring &id)
+  {
+    auto iter = m_note_view_plugin_infos.find(id);
+    if(m_note_view_plugin_infos.end() == iter) {
+      ERR_OUT("Note view plugin info %s is absent", id.c_str());
+      return;
+    }
+
+    auto p = iter->second();
+    if(auto plugin = dynamic_cast<NoteViewPlugin*>(p)) {
+      DBG_OUT_2("Removing note view plugin %s from each open note", id.c_str());
+      auto &type = typeid(*plugin);
+      m_note_manager.for_each([&type](NoteBase &n) {
+        auto &note = static_cast<Note&>(n);
+        if(note.has_window()) {
+            note.get_window()->remove_plugin(type);
+        }
+      });
+    }
+    else {
+      ERR_OUT("Created plugin in not NoteViewPlugin");
+    }
+    if(p) {
+      delete p;
+    }
+
+    m_note_view_plugin_infos.erase(iter);
   }
 
   void AddinManager::load_addin_infos(const Glib::ustring & global_path,

@@ -58,6 +58,9 @@ public:
   void add_note_addin_info(const Glib::ustring &id, const sharp::DynamicModule * dmod);
   void erase_note_addin_info(const Glib::ustring & id);
 
+  void add_note_view_plugin_info(const Glib::ustring &id, const sharp::DynamicModule *dmod);
+  void erase_note_view_plugin_info(const Glib::ustring &id);
+
   Glib::ustring & get_prefs_dir()
     {
       return m_addins_prefs_dir;
