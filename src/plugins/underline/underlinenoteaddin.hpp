@@ -1,7 +1,7 @@
 /*
  * gnote
  *
- * Copyright (C) 2010,2013,2016,2019,2023,2025 Aurimas Cernius
+ * Copyright (C) 2010,2013,2016,2019,2023,2025-2026 Aurimas Cernius
  * Copyright (C) 2009 Hubert Figuiere
  * Original C# file
  * (C) 2009 Mark Wakim <markwakim@gmail.com>
@@ -30,7 +30,6 @@
 #include <gtkmm/texttag.h>
 
 #include "sharp/dynamicmodule.hpp"
-#include "noteaddin.hpp"
 
 namespace underline {
 
@@ -45,19 +44,19 @@ namespace underline {
   DECLARE_MODULE(UnderlineModule);
 
   class UnderlineNoteAddin
-    : public gnote::NoteAddin
+    : public gnote::NoteViewPlugin
   {
   public:
     static UnderlineNoteAddin* create()
       { 
         return new UnderlineNoteAddin();
       }
-    virtual void initialize() override;
-    virtual void shutdown() override;
-    virtual void on_note_opened() override;
-  private:
+  protected:
+    void on_bind() override;
+    void on_unbind() override;
     void on_note_foregrounded() override;
     void on_note_backgrounded() override;
+  private:
     void add_menu_item(gnote::NoteTextMenu & menu);
     void on_underline_clicked(const Glib::VariantBase & state);
     void on_underline_pressed();

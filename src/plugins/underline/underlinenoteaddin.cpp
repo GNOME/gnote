@@ -1,7 +1,7 @@
 /*
  * gnote
  *
- * Copyright (C) 2010,2013,2016,2023,2025 Aurimas Cernius
+ * Copyright (C) 2010,2013,2016,2023,2025-2026 Aurimas Cernius
  * Copyright (C) 2009 Hubert Figuiere
  * Original C# file
  * (C) 2009 Mark Wakim <markwakim@gmail.com>
@@ -44,43 +44,41 @@ namespace underline {
 
 
 
-  void UnderlineNoteAddin::initialize()
+  void UnderlineNoteAddin::on_bind()
   {
+    auto &window = get_window();
+
     // If a tag of this name already exists, don't install.
-    auto & tag_table = get_note().get_tag_table();
+    auto & tag_table = window.note().get_tag_table();
     if(!tag_table->lookup("underline")) {
       m_tag = Glib::make_refptr_for_instance(new UnderlineTag());
       tag_table->add(m_tag);
     }
-  }
 
-
-  void UnderlineNoteAddin::shutdown()
-  {
-    // Remove the tag only if we installed it.
-    if(m_tag) {
-      get_note().get_tag_table()->remove(m_tag);
-      m_tag.reset();
-    }
-  }
-
-
-  void UnderlineNoteAddin::on_note_opened()
-  {
-    gnote::NoteWindow *note_window = get_window();
-    note_window->signal_build_text_menu
+    window.signal_build_text_menu
       .connect(sigc::mem_fun(*this, &UnderlineNoteAddin::add_menu_item));
 
     auto trigger = Gtk::KeyvalTrigger::create(GDK_KEY_U, Gdk::ModifierType::CONTROL_MASK);
     auto action = Gtk::NamedAction::create("win.underline-enable");
     auto shortcut = Gtk::Shortcut::create(trigger, action);
-    note_window->shortcut_controller().add_shortcut(shortcut); // TODO also remove
+    window.shortcut_controller().add_shortcut(shortcut); // TODO also remove
   }
+
+
+  void UnderlineNoteAddin::on_unbind()
+  {
+    // Remove the tag only if we installed it.
+    if(m_tag) {
+      get_window().note().get_tag_table()->remove(m_tag);
+      m_tag.reset();
+    }
+  }
+
 
   void UnderlineNoteAddin::on_note_foregrounded()
   {
     m_on_underline_clicked_cid.disconnect(); // just in case, prevent subscribing twice
-    m_on_underline_clicked_cid = get_window()->host()->find_action("underline-enable")->signal_change_state()
+    m_on_underline_clicked_cid = get_window().host()->find_action("underline-enable")->signal_change_state()
       .connect(sigc::mem_fun(*this, &UnderlineNoteAddin::on_underline_clicked));
   }
 
@@ -124,7 +122,9 @@ namespace underline {
      return;
     }
 
-    get_window()->host()->find_action("underline-enable")->set_state(Glib::Variant<bool>::create(get_buffer()->is_active_tag("underline")));
+    auto &window = get_window();
+    auto buffer = window.note().get_buffer();
+    window.host()->find_action("underline-enable")->set_state(Glib::Variant<bool>::create(buffer->is_active_tag("underline")));
 
     auto button = Gtk::make_managed<Gtk::ToggleButton>();
     button->set_action_name("win.underline-enable");
@@ -135,13 +135,13 @@ namespace underline {
 
   void UnderlineNoteAddin::on_underline_clicked(const Glib::VariantBase & state)
   {
-    get_window()->host()->find_action("underline-enable")->set_state(state);
+    get_window().host()->find_action("underline-enable")->set_state(state);
     on_underline_pressed();
   }
 
   void UnderlineNoteAddin::on_underline_pressed()
   {
-    get_buffer()->toggle_active_tag("underline");
+    get_window().note().get_buffer()->toggle_active_tag("underline");
   }
 
 }
