@@ -203,6 +203,14 @@ namespace {
       else
         m_addin_manager.erase_note_addin_info(id);
     }
+    else if(module->query_interface(NoteViewPlugin::IFACE_NAME)) {
+      if(enable) {
+        m_addin_manager.add_note_view_plugin_info(id, module);
+      }
+      else {
+        m_addin_manager.erase_note_view_plugin_info(id);
+      }
+    }
     else {
       ApplicationAddin *addin = m_addin_manager.get_application_addin(id);
       if(addin) {
