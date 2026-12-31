@@ -149,6 +149,8 @@ public:
     {
       return *m_shortcut_controller;
     }
+  void add_plugin(std::unique_ptr<NoteViewPlugin> &&plugin);
+  void remove_plugin(const std::type_info &type);
 
   sigc::signal<void(NoteTextMenu&)> signal_build_text_menu;
 private:

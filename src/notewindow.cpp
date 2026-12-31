@@ -192,6 +192,43 @@ namespace gnote {
     disconnect_actions();
   }
 
+  void NoteWindow::add_plugin(std::unique_ptr<NoteViewPlugin> &&plugin)
+  {
+    plugin->bind(*this);
+    if(!m_signal_cids.empty()) {  // is foreground
+      plugin->foreground();
+    }
+    if(!m_note_view_plugins.has_value()) {
+      m_note_view_plugins.emplace();
+    }
+    auto &plugins = m_note_view_plugins.value();
+    plugins.emplace_back(std::move(plugin));
+  }
+
+  void NoteWindow::remove_plugin(const std::type_info &type)
+  {
+    if(!m_note_view_plugins.has_value()) {
+      return;
+    }
+
+    auto &plugins = m_note_view_plugins.value();
+    auto iter = plugins.begin();
+    for(; iter != plugins.end(); ++iter) {
+      if(typeid(*iter->get()) == type) {
+        break;
+      }
+    }
+    if(iter == plugins.end()) {
+      return;
+    }
+
+    if(!m_signal_cids.empty()) {  // is foreground
+      (*iter)->background();
+    }
+    (*iter)->unbind();
+    plugins.erase(iter);
+  }
+
   void NoteWindow::connect_actions(EmbeddableWidgetHost *host)
   {
     // Don't allow deleting the "Start Here" note...
