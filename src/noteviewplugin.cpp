@@ -52,6 +52,20 @@ void NoteViewPlugin::unbind()
   }
 }
 
+void NoteViewPlugin::foreground()
+{
+  if(m_note_view) {
+    on_note_foregrounded();
+  }
+}
+
+void NoteViewPlugin::background()
+{
+  if(m_note_view) {
+    on_note_backgrounded();
+  }
+}
+
 NoteWindow &NoteViewPlugin::get_window()
 {
   if(!m_note_view) {

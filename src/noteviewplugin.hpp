@@ -37,9 +37,13 @@ public:
   NoteViewPlugin();
   void bind(NoteWindow&);
   void unbind();
+  void foreground();
+  void background();
 protected:
   virtual void on_bind() = 0;
   virtual void on_unbind() {}
+  virtual void on_note_foregrounded() {}
+  virtual void on_note_backgrounded() {}
 
   NoteWindow &get_window();
 private:
