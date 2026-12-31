@@ -65,16 +65,30 @@ namespace gnote {
       }
     }
 
-    void unload_note_view_plugins(NoteWindow &window, NoteManagerBase &manager,
-      std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    void call_each_plugin(std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins, void (NoteViewPlugin::*func)())
     {
       if(!note_view_plugins) {
         return;
       }
 
       for(auto &plugin : note_view_plugins.value()) {
-        plugin->unbind();
+        (plugin.get()->*func)();
       }
+    }
+
+    void unload_note_view_plugins(std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    {
+      call_each_plugin(note_view_plugins, &NoteViewPlugin::unbind);
+    }
+
+    void foreground_note_view_plugins(std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    {
+      call_each_plugin(note_view_plugins, &NoteViewPlugin::foreground);
+    }
+
+    void background_note_view_plugins(std::optional<std::vector<std::unique_ptr<NoteViewPlugin>>> &note_view_plugins)
+    {
+      call_each_plugin(note_view_plugins, &NoteViewPlugin::background);
     }
   }
 
@@ -119,7 +133,7 @@ namespace gnote {
 
   NoteWindow::~NoteWindow()
   {
-    unload_note_view_plugins(*this, m_note.manager(), m_note_view_plugins);
+    unload_note_view_plugins(m_note_view_plugins);
     // make sure editor is NULL. See bug 586084
     m_editor = NULL;
   }
@@ -149,6 +163,7 @@ namespace gnote {
 
     connect_actions(host());
     load_note_view_plugins(*this, m_note.manager(), m_note_view_plugins);
+    foreground_note_view_plugins(m_note_view_plugins);
   }
 
   void NoteWindow::background()
@@ -173,6 +188,7 @@ namespace gnote {
     }
 
     m_note.save();  // to update not title immediately in notes list
+    background_note_view_plugins(m_note_view_plugins);
     disconnect_actions();
   }
 
